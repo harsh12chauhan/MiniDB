@@ -1,0 +1,59 @@
+import java.util.Scanner;
+
+import Database.DatabaseService;
+import Utils.Input;
+import Utils.Menu;
+
+public class MiniDB{
+    public static void main(String[] args) {
+        
+        System.out.println("Welome to MiniDB!");
+        // read from files
+        
+        try(Scanner sc = new Scanner(System.in)){        
+
+            boolean loop = true;
+            do{
+                Menu.show();
+                int operation = Input._Integer(sc);
+                Input._ClearInputBuffer(sc);
+
+                switch (operation) {
+                    case 1:{                    
+                        String dbName = Input._String("Enter database name: ",sc);
+                        DatabaseService.create(dbName);
+                        break;
+                    }
+                    case 2:{
+                        DatabaseService.showDatabases();
+                        break;
+                    }
+                    case 3:{
+                        String dbName = Input._String("Enter database name: ",sc);
+                        DatabaseService.drop(dbName);
+                        break;
+                    }
+                    case 4:{
+                        String dbName = Input._String("Enter database name: ",sc);
+                        DatabaseService.use(dbName);
+                        break;
+                    }
+                    case 5:{                        
+                        DatabaseService.current();
+                        break;
+                    }
+                    case 0:{
+                        loop = false;
+                        // save to files
+                        System.out.println("Exiting Database Bye!");
+                        break;
+                    }
+                    default:{
+                        System.out.println("Invalid Input!");
+                        break;
+                    }
+                }
+            }while(loop);
+        }
+    }
+}
