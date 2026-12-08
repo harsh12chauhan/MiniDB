@@ -55,6 +55,11 @@ public class DatabaseService {
                 iterator.remove();
                 
                 System.out.println("Database dropped!");
+                
+                if(dbName == databaseInUse.getName()){
+                    databaseInUse = null;
+                }
+
                 isDbDroped = true;
 
                 break;
