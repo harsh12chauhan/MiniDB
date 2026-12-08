@@ -5,7 +5,7 @@ import java.util.*;
 
 public class Database extends BaseFields{
         
-    private String name;
+    private final String name;
 
     public Database(String name){
         super();
@@ -31,12 +31,12 @@ public class Database extends BaseFields{
 
         //content check
         Database other = (Database) that;
-        return Objects.equals(this.name,other.name);
+        return Objects.equals(this.name.toLowerCase(),other.name.toLowerCase());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(name);
+        return Objects.hashCode(name.toLowerCase());
     }
 
     @Override
