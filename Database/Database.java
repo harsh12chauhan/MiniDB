@@ -3,17 +3,29 @@ package Database;
 import Utils.BaseFields;
 import java.util.*;
 
+import Table.Table;
+
 public class Database extends BaseFields{
         
     private final String name;
+    private List<Table> tables;
 
     public Database(String name){
         super();
         this.name = name;
+        this.tables = new ArrayList<>();
     }
 
     public String getName(){
         return name;
+    }
+
+    public List<Table> getTables() {
+        return tables;
+    }
+
+    public void setTables(Table table) {
+        this.tables.add(table);
     }
 
     @Override

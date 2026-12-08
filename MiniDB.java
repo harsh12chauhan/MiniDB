@@ -1,6 +1,8 @@
-import java.util.Scanner;
+import static Utils.Variables.databaseInUse;
 
+import java.util.Scanner;
 import Database.DatabaseService;
+import Table.TableService;
 import Utils.Input;
 import Utils.Menu;
 
@@ -16,7 +18,7 @@ public class MiniDB{
             do{
                 Menu.show();
                 int operation = Input._Integer(sc);
-                Input._ClearInputBuffer(sc);
+                // Input._ClearInputBuffer(sc);
 
                 switch (operation) {
                     case 1:{                    
@@ -39,7 +41,40 @@ public class MiniDB{
                         break;
                     }
                     case 5:{                        
-                        DatabaseService.current();
+                        DatabaseService.current();   
+                        break;
+                    }
+                    case 6:{                                                
+                        if(databaseInUse == null){
+                            System.out.println("Please select database for performing table operations");
+                            break;
+                        }
+                        String tableName = Input._String("Enter table name: ",sc);                                         
+                        TableService.create(tableName,sc);
+                        break;
+                    }                    
+                    case 7:{                        
+                        TableService.show();
+                        break;
+                    }
+                    case 8:{                        
+                        // drop table 
+                        if(databaseInUse == null){
+                           System.out.println("Please select database for performing table operations");
+                            break;
+                        }
+                        String tableName = Input._String("Enter table Name: ", sc);                                     
+                        TableService.drop(tableName);
+                        break;
+                    }
+                    case 9:{                                    
+                        // describe table
+                        if(databaseInUse == null){
+                            System.out.println("Please select database for performing table operations");
+                            break;
+                        }
+                        String tableName = Input._String("Enter table Name: ", sc);             
+                        TableService.discribe(tableName);                        
                         break;
                     }
                     case 0:{

@@ -56,7 +56,7 @@ public class DatabaseService {
                 
                 System.out.println("Database dropped!");
                 
-                if(databaseInUse != null && dbName == databaseInUse.getName()){
+                if(databaseInUse != null && dbName.equals(databaseInUse.getName())){
                     databaseInUse = null;
                 }
 
@@ -95,6 +95,7 @@ public class DatabaseService {
     }
 
     // ----------------- Local methods ---------------------------
+    
     private static Database isDatabaseExists(String dbName){        
         for (Database db : dbSet) {
             if(db.getName().equals(dbName)){
