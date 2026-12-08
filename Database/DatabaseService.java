@@ -9,7 +9,7 @@ public class DatabaseService {
     
     public static void create(String dbName){
 
-        if(dbName == null || dbName.isBlank()){
+        if(dbName == null || dbName.isBlank() || dbName.contains(" ")){
             System.out.println("please enter valid db name!");
             return;
         }                                       
