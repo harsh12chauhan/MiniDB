@@ -50,13 +50,13 @@ public class DatabaseService {
             
             Database db = iterator.next();
 
-            if(db.getName().equals(dbName)){
+            if(db.getName().equalsIgnoreCase(dbName)){
                 
                 iterator.remove();
                 
                 System.out.println("Database dropped!");
                 
-                if(dbName == databaseInUse.getName()){
+                if(databaseInUse != null && dbName == databaseInUse.getName()){
                     databaseInUse = null;
                 }
 
