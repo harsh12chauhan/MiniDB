@@ -73,6 +73,21 @@ java -cp out MiniDB
 - Validation, error handling, and automated test coverage need further work.
 - The current interface is single-user and console-based.
 
+## Future Scope
+
+MiniDB is intended to evolve from a console-based prototype into a standalone database system with application-facing connectivity. Planned long-term capabilities include:
+
+- **Engine:** stronger schema enforcement, query parsing/execution, indexing, and query optimization.
+- **Storage:** configurable storage backends, safer persistence, backup/recovery, and data integrity mechanisms.
+- **Server:** a client-server mode exposing database operations through a Spring Boot REST API.
+- **Connectivity:** a documented connection URI and Java/Node.js client libraries; JDBC compatibility may be explored separately.
+- **Concurrency:** multi-client access, synchronization, and transaction support with defined consistency guarantees.
+- **Deployment:** Docker-based packaging, environment-driven configuration, and persistent volumes.
+- **Operations:** logging, metrics, health checks, graceful shutdown, and resilience features.
+- **Scale:** investigate replication, high availability, and distributed operation after core engine guarantees are established.
+
+These are future objectives, not implemented features or committed release guarantees.
+
 ## Roadmap
 
 The following milestones outline planned development; they are not current features.
