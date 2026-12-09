@@ -1,15 +1,29 @@
 # MiniDB
 
-MiniDB is a lightweight, console-based database management system written in Java. It is an educational project for exploring basic database concepts, including databases, tables, column definitions, and records.
+MiniDB is a lightweight, menu-driven database management system built with Java. It is a learning project that implements core database operations in memory, with file-based persistence using Java object serialization.
 
 ## Features
 
-- Create, list, select, and drop databases.
-- Create, list, describe, and drop tables.
-- Define columns with data types, nullable flags, and primary-key flags.
-- Supported data types: `INT`, `STRING`, `DOUBLE`, `BOOLEAN`, and `DATE`.
-- Insert records into tables and display stored records.
-- Organised Java code using separate `Database`, `Table`, and `Utils` packages.
+### Database management
+- Create and list databases.
+- Select the active database and display the currently selected database.
+- Drop databases, with database-name comparisons handled case-insensitively in the relevant operations.
+- Reject blank database names and names containing spaces.
+
+### Table management
+- Create, list, describe, and drop tables within the selected database.
+- Define columns with a name, data type, nullable flag, and primary-key flag.
+- Supported column types: `INT`, `STRING`, `DOUBLE`, `BOOLEAN`, and `DATE`.
+
+### Record management
+- Insert records by entering a value for each column.
+- Display table records.
+- Delete a record by matching the value in the table's first column.
+
+### Data persistence
+- Load saved database objects when the application starts.
+- Save database objects when the application exits.
+- Persistence is implemented with Java `ObjectInputStream` and `ObjectOutputStream`.
 
 ## Project structure
 
@@ -25,6 +39,7 @@ MiniDB/
 │   └── TableService.java
 ├── Utils/
 │   ├── BaseFields.java
+│   ├── File.java
 │   ├── Input.java
 │   ├── Menu.java
 │   └── Variables.java
@@ -33,19 +48,31 @@ MiniDB/
 
 ## Requirements
 
-- JDK 8 or later
-- A terminal or command prompt
+- JDK 11 or later
+- Terminal or command prompt
 
-Check your Java installation:
+Verify your Java installation:
 
 ```bash
 java -version
 javac -version
 ```
 
+## Configure the data file path
+
+Before running MiniDB on your machine, open `Utils/File.java` and update the `filePath` constant.
+
+The current source code uses a machine-specific Windows path:
+
+```java
+private static final String filePath = "A:\\Java\\MiniDB\\src\\Data\\minidb_data.txt";
+```
+
+Change it to a valid writable location on your computer. Make sure the parent directory exists; the application currently does not create missing directories automatically.
+
 ## Compile and run
 
-Run these commands from the repository root.
+Run the commands from the repository root.
 
 ### Windows PowerShell
 
@@ -63,17 +90,16 @@ javac -d out $(find . -name "*.java")
 java -cp out MiniDB
 ```
 
-## Current functionality
-
-MiniDB provides an interactive menu for database and table management. After selecting a database, users can create tables, define columns, insert records, and view table schemas and records.
-
 ## Current limitations
 
-- Data is stored in memory and is lost when the application exits.
-- Record deletion is not implemented.
-- Inserted values are not yet validated against declared data types, nullability, or primary-key constraints.
-- SQL parsing and SQL query execution are not implemented.
+- The data-file location is hard-coded and must be configured for each environment.
+- Data is saved on normal application exit; there is no automatic save after every operation.
+- Column data types, nullable settings, and primary-key flags are recorded as metadata but are not yet enforced when inserting rows.
+- Record deletion uses the first column's value as the row identifier; primary-key constraints are not enforced.
+- Table-name uniqueness is not checked when creating a table.
+- SQL parsing and SQL query execution are not implemented; operations are performed through the interactive menu.
+- This is an educational project, not a production-ready database.
 
-## Purpose
+## Learning goals
 
-MiniDB is a hands-on project for learning Java, object-oriented programming, collections, and foundational database management concepts.
+MiniDB is intended as a hands-on way to explore Java, object-oriented programming, collections, data modelling, CRUD-style operations, and basic persistence.
