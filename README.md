@@ -1,12 +1,12 @@
 # MiniDB
 
-**An educational database management system built from scratch using Java.**
+**A database system being built from the ground up in Java, with the long-term goal of becoming a usable, developer-facing product.**
 
-MiniDB is evolving from a standalone, console-based database application into a client-server database system that can be accessed by multiple applications through a web API.
+MiniDB started as a way to learn how database systems work by designing and implementing one from scratch. That learning-by-building approach remains part of the project, but the destination is bigger: to develop MiniDB into an independently implemented database system that applications can connect to and use.
 
-The goal is to understand how database systems work internally while applying Core Java, Spring Boot, object-oriented programming, software architecture, design patterns, concurrency, and system design concepts. MiniDB is intended to have its own database engine and storage mechanism rather than relying on an existing database such as MySQL or PostgreSQL.
+The long-term direction is to evolve the current standalone application into a reliable client-server database with its own engine and storage layer, a web API, client libraries, and eventually the operational capabilities expected of a deployable software product. MiniDB is not intended to be a wrapper around an existing database such as MySQL or PostgreSQL.
 
-> **Project status:** Early MVP — console-based database management with basic CRUD operations and file-based persistence. The client-server architecture and advanced database capabilities described below are planned, not yet implemented.
+> **Current status:** The first working MVP is complete. It provides console-based database and table management, record operations, and file-based persistence. The MVP is a functional starting point, not a production-ready release; known bugs, validation gaps, and architectural limitations will be addressed incrementally. The client-server platform and other roadmap capabilities are planned for future releases.
 
 **Last updated:** December 9, 2026
 
@@ -35,7 +35,7 @@ The goal is to understand how database systems work internally while applying Co
 
 ## Current Implementation — MVP
 
-The initial MVP is a console-based application developed using Core Java.
+The first MVP is a working console-based application developed using Core Java. It establishes the initial database engine and provides a foundation for the next stages of product development.
 
 ### Implemented Features
 
@@ -63,7 +63,7 @@ The initial MVP is a console-based application developed using Core Java.
 
 ## Known MVP Limitations
 
-The current implementation is an initial working version, not a production-ready database.
+The MVP is functional, but it is not yet ready for production use. The following gaps are known areas of engineering work as MiniDB moves toward a more reliable product:
 
 - Database persistence needs a configurable and reliable storage location.
 - Data is currently saved primarily during normal application shutdown.
@@ -123,7 +123,7 @@ java -cp out MiniDB
 
 # Roadmap
 
-The roadmap is organized into phases. Each phase builds on the correctness and architecture established in the previous phases. All items below are planned unless they are explicitly listed in the current MVP section.
+The roadmap describes the planned evolution of MiniDB from its working MVP into a reliable client-server database product. Each phase builds on the capabilities and engineering improvements delivered in the previous phase. Features listed under the current MVP are implemented; roadmap items are planned and should not be considered available yet.
 
 ## Phase 1 — Complete and Stabilize the MVP
 
@@ -427,9 +427,9 @@ Testing will be introduced progressively throughout development.
 
 ---
 
-## Final Project Goals
+## Product Vision and Goals
 
-The long-term goal is to develop MiniDB into a small, independently implemented database system that demonstrates:
+The long-term goal is to deliver MiniDB as a small, independently implemented database system that developers can run, connect to, and integrate into their applications. The product is intended to provide:
 
 - Database engine fundamentals.
 - Core Java and advanced Java concepts.
@@ -446,6 +446,8 @@ The long-term goal is to develop MiniDB into a small, independently implemented 
 
 ## Development Philosophy
 
-**Build a correct and understandable database engine first. Improve its architecture next. Introduce networking and multiple clients after that. Finally, explore scalability and distributed system design.**
+**Start with a working engine. Make it correct and reliable. Build a clean architecture around it. Then expose it to applications, support multiple clients, and strengthen deployment and operational capabilities.**
 
-MiniDB is an educational project intended to demonstrate database internals and software engineering concepts. It is not intended to replace production databases such as MySQL, PostgreSQL, or Oracle.
+MiniDB is being developed with a product mindset: prioritize correctness, data integrity, maintainability, usability, and clear behavior over adding features or technologies for their own sake. Learning database internals and software engineering is an important part of the process, but the intended outcome is a usable product—not just a demonstration project.
+
+The current MVP is an important first milestone, not the finish line. MiniDB is not yet a replacement for established production databases such as MySQL, PostgreSQL, or Oracle; reaching a dependable product standard will require continued implementation, testing, and validation.
