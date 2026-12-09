@@ -74,12 +74,14 @@ Change it to a valid writable location on your computer. Make sure the parent di
 
 Run the commands from the repository root.
 
-### Windows PowerShell
+### Windows Command Prompt (CMD)
 
-```powershell
-$files = Get-ChildItem -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-javac -d out $files
+```cmd
+if not exist out mkdir out
+for /r %f in (*.java) do @echo %f >> sources.txt
+javac -d out @sources.txt
 java -cp out MiniDB
+ del sources.txt
 ```
 
 ### macOS / Linux
