@@ -28,7 +28,8 @@ public class TableService {
         int columnCounts = Input._Integer("How many columns you want to create: ",sc);   
 
         for (int i=0 ; i<columnCounts ; i++){
-            String clnName = Input._String("Column name: ",sc);
+            System.out.println("Column " + String.valueOf(i+1));
+            String clnName = Input._String("Column Name: ",sc);
             String dataType = Input._String("Select Datatype[INT,STRING,DOUBLE,BOOLEAN,DATE]: ",sc);
             boolean nullable = Input._Boolean("Nullable: ", sc);
             boolean isPrimaryKey = Input._Boolean("Primary key: ", sc);
@@ -160,6 +161,51 @@ public class TableService {
         if(!isRowInserted){
             System.out.println("Table not exists");
         }
+    }
+
+    public static void deleteRow(String tableName, Scanner sc){
+
+        if(tableName == null || tableName.isBlank() || tableName.contains(" ")){
+           System.out.println("Please enter a valid table name!");
+           return;
+        } 
+
+        boolean isTableExists = false;
+
+        for(Table table : databaseInUse.getTables()){
+            
+            if(table.getName().equalsIgnoreCase(tableName)){
+                    
+                Iterator<List<String>> iterator = table.getRows().iterator();
+                
+                String rowId = Input._String("Enter row id: ", sc);
+                boolean isRowExists = false;
+
+                while(iterator.hasNext()){
+
+                    List<String> row = iterator.next();
+
+                    if(row.get(0).equalsIgnoreCase(rowId)){
+                        iterator.remove();
+                        System.out.println("row deleted!");
+                        isRowExists = true;
+                        return;
+                    }
+                }
+                
+                if(!isRowExists){
+                    System.out.println("Row not exists");
+                    return;
+                }
+
+                return;
+            }
+        }    
+
+        if(!isTableExists){
+            System.out.println("Table not exists");
+        }
+
     }
 
     public static void showRecords(String tableName){

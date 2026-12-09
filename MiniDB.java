@@ -88,7 +88,12 @@ public class MiniDB{
                     }
                     case 11:{
                         // 11. Delete Record 
-                        System.out.println("not completed in porgresss!");                       
+                         if(databaseInUse == null){
+                            System.out.println("Please select database for performing table operations");
+                            break;
+                        }                         
+                        String tableName = Input._String("Enter table Name: ", sc);  
+                        TableService.deleteRow(tableName,sc);                                                                   
                         break;
                     }
                     case 12:{
