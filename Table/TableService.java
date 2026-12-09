@@ -2,6 +2,7 @@ package Table;
 
 import static Utils.Variables.databaseInUse;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
@@ -117,8 +118,89 @@ public class TableService {
         }
     }
     
+    // -------------------- column methods ------------------------------
+
+    // -------------------- row methods ------------------------------
+    
+    public static void insert(String tableName,Scanner sc){    
+      
+        // 3. validate tablename
+        if(tableName == null || tableName.isBlank() || tableName.contains(" ")){
+            System.out.println("Please enter a valid table name!");
+            return;
+        }                        
+        
+        Iterator<Table> iterator = databaseInUse.getTables().iterator();
+        boolean isRowInserted = false;
+        
+        while (iterator.hasNext()) {
+            Table t = iterator.next();
+            
+            if(t.getName().equalsIgnoreCase(tableName)){
+                
+                List<Column> col = t.getColumns();
+                List<String> row = new ArrayList<>();
+                
+                // 4. take input for row
+                for(int i=0 ; i<col.size();i++){                    
+                    String value = Input._String("Enter " + col.get(i).getName() +  ": ",sc);
+                    row.add(value);
+                }
+                // 5. validate records                        
+                
+                // 6. insert row to table
+                t.setRows(row);
+
+                System.out.println("1 row inserted!");
+                isRowInserted = true;
+                return;
+            }
+        }
+
+        if(!isRowInserted){
+            System.out.println("Table not exists");
+        }
+    }
+
+    public static void showRecords(String tableName){
+        // 3. validate tablename
+        if(tableName == null || tableName.isBlank() || tableName.contains(" ")){
+            System.out.println("Please enter a valid table name!");
+            return;
+        } 
+        // 4. find table
+        boolean isTableExists = false;
+        for(Table table : databaseInUse.getTables()){
+            
+            if(table.getName().equalsIgnoreCase(tableName)){
+                // 5. print table columns
+                System.out.println("\n============= TABLE =============");
+                for (Column col : table.getColumns()) {
+                    System.out.print(col.getName() + "\t\t");
+                }
+                System.out.println("\n---------------------------------");
+                
+                // 6. print table rows
+                for(List<String> row: table.getRows()){
+                    for(String value:row){
+                        System.out.print(value + "\t\t");
+                    }
+                    System.out.println();
+                }
+                System.out.println("---------------------------------");
+                
+                isTableExists = true;
+                return;
+            }
+        }    
+
+        if(!isTableExists){
+            System.out.println("Table not exists");
+        }
+    }
     
     // ----------------------------- Local methods ------------------------------
+    
     public static Table getTable(String tableName){
         
         if(databaseInUse == null){
