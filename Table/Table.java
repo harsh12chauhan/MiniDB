@@ -9,10 +9,12 @@ public class Table extends BaseFields{
     
     private String name;
     private List<Column> columns;
+    private List<List<String>> rows;
 
     public Table(String name){
         this.name = name;
         this.columns = new ArrayList<>();
+        this.rows = new ArrayList<>();
     }
     
     public String getName() {
@@ -25,13 +27,19 @@ public class Table extends BaseFields{
     public List<Column> getColumns() {
         return columns;
     }
-
     public void setColumns(Column column) {
         this.columns.add(column);
     }
 
+    public List<List<String>> getRows() {
+        return rows;
+    }
+    public void setRows(List<String> row) {
+        this.rows.add(row);
+    }
+
     @Override
     public String toString() {
-        return name + "\n" + columns;
+        return name + "\n" + columns + "\n" + rows;
     }
 }

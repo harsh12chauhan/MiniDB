@@ -12,6 +12,9 @@ public class Menu {
             System.out.println("7. Show Tables");
             System.out.println("8. Drop Table");
             System.out.println("9. Describe Table");
+            System.out.println("10. Insert Record");
+            System.out.println("11. Delete Record");
+            System.out.println("12. Show Records");            
             System.out.println("0. Exit");                        
             System.out.println("====================");
     }
