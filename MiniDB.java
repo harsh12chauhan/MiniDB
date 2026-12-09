@@ -3,6 +3,7 @@ import static Utils.Variables.databaseInUse;
 import java.util.Scanner;
 import Database.DatabaseService;
 import Table.TableService;
+import Utils.File;
 import Utils.Input;
 import Utils.Menu;
 
@@ -10,7 +11,7 @@ public class MiniDB{
     public static void main(String[] args) {
         
         System.out.println("Welome to MiniDB!");
-        // read from files
+        File.loadFromFile();
         
         try(Scanner sc = new Scanner(System.in)){        
 
@@ -107,8 +108,8 @@ public class MiniDB{
                         break;
                     }
                     case 0:{
-                        loop = false;
-                        // save to files
+                        loop = false;                        
+                        File.saveToFile();
                         System.out.println("Exiting Database Bye!");
                         break;
                     }

@@ -1,6 +1,8 @@
 package Table;
 
-public class Column {
+import java.io.Serializable;
+
+public class Column implements Serializable{
         
     private String name;
     private DataType dataType;

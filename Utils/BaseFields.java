@@ -1,8 +1,9 @@
 package Utils;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public abstract class BaseFields {
+public abstract class BaseFields implements Serializable {
 
     private static int DBID = 1000;
 
