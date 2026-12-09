@@ -105,3 +105,70 @@ java -cp out MiniDB
 ## Learning goals
 
 MiniDB is intended as a hands-on way to explore Java, object-oriented programming, collections, data modelling, CRUD-style operations, and basic persistence.
+
+## Future Scope and Planned Improvements
+
+MiniDB currently provides basic database and table management, record operations, and file-based persistence. The following improvements are planned for future versions.
+
+### 1. Persistence and Data Reliability
+
+- Replace the hard-coded data-file path with a configurable, platform-independent storage location.
+- Automatically create missing data directories.
+- Improve save/load error handling and distinguish first-run behavior from corrupted data.
+- Introduce safer file-writing strategies, backups, and a defined autosave policy.
+- Add serialization versioning and explicit `serialVersionUID` values.
+- Restore unique ID generation correctly after application restarts.
+- Add validation and safeguards when loading persisted data.
+
+### 2. Schema and Data Integrity
+
+- Enforce column data types during record insertion and updates.
+- Enforce nullable and primary-key constraints.
+- Prevent duplicate column and table names.
+- Validate column definitions and record value counts.
+- Support reliable primary-key-based record identification.
+- Define consistent handling of date values and null values.
+
+### 3. CRUD Improvements
+
+- Implement record update operations.
+- Improve record deletion using the declared primary key.
+- Introduce a dedicated row representation and consider typed values.
+- Ensure all CRUD operations preserve schema constraints.
+
+### 4. Architecture and Code Quality
+
+- Separate the console interface, domain model, business services, and storage layer.
+- Replace global mutable application state with a controlled application context.
+- Separate console input/output from business logic.
+- Introduce a persistence abstraction to make storage implementations replaceable.
+- Improve encapsulation and prevent uncontrolled modification of internal collections.
+- Follow standard Java package and naming conventions.
+- Introduce meaningful application and domain exceptions.
+
+### 5. Testing and Build Automation
+
+- Introduce JUnit-based unit and integration tests.
+- Add automated tests for database, table, and record operations.
+- Test persistence across application restarts.
+- Test invalid input, duplicate values, and corrupted data files.
+- Introduce Maven or Gradle for standardized project builds and test execution.
+
+### 6. Query Engine
+
+- Introduce a SQL-like command parser and execution engine.
+- Support conditional record filtering using `WHERE`.
+- Implement sorting using `ORDER BY` and result limits using `LIMIT`.
+- Add aggregate and grouping operations.
+- Support update and delete operations using query conditions.
+
+### 7. Advanced Database Features
+
+- Introduce indexing for faster record lookup.
+- Explore transaction management and rollback.
+- Investigate write-ahead logging for improved crash recovery.
+- Support CSV import and export.
+- Add query execution diagnostics and basic query-plan information.
+
+These improvements will be implemented incrementally in future versions. MiniDB is an educational project intended to explore database internals and Core Java concepts; it is not intended to replace production database systems.
+
